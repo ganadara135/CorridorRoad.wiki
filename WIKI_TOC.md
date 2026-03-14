@@ -43,3 +43,7 @@ This folder contains draft pages to publish to GitHub Wiki.
 1. Capture one screenshot per major workflow stage.
 2. Use file naming prefix: `wiki-<page>-<topic>.png`.
 3. Store originals in a local staging folder, then upload to GitHub Wiki image path.
+
+## Wiki Image Markdown Template
+Use this format in wiki pages after uploading images to `images/`:
+`![Screenshot Title](images/wiki-page-topic.png)`

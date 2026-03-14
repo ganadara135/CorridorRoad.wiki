@@ -17,6 +17,9 @@ This wiki is the practical guide for daily use and development.
 
 > [Screenshot Needed] Workbench overview screen with main toolbar commands visible.
 > Suggested file: `wiki-home-workbench-overview.png`
+>
+> Wiki image link template:
+> `![Workbench Overview](images/wiki-home-workbench-overview.png)`
 
 ## Recommended First Test Data
 - `tests/samples/pointcloud_utm_realistic_hilly.csv`
@@ -34,6 +37,14 @@ This wiki is the practical guide for daily use and development.
 
 > [Screenshot Needed] Project tree and pipeline result objects in one view.
 > Suggested file: `wiki-home-project-tree-pipeline.png`
+>
+> Wiki image link template:
+> `![Pipeline Result](images/wiki-home-project-tree-pipeline.png)`
+
+## Screenshot Insertion Guide
+1. Add image files under wiki repo path: `images/`.
+2. Use relative markdown links: `![alt](images/<file>.png)`.
+3. Keep width around 1600-2200 px for readability on wiki pages.
 
 ## Required Environment
 - FreeCAD `1.0.2` or newer (recommended)
