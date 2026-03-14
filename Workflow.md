@@ -17,7 +17,7 @@ Validation:
 ![Screenshot Needed Project tree immediately after setup](images/wiki-workflow-01-project-init.png)
 
 ## 2. Existing Terrain (EG)
-1. Run `Point Cloud DEM`.
+1. Run `Import PointCloud DEM`.
 2. Load point cloud CSV (UTM or project coordinates).
 3. Generate DEM mesh terrain.
 
