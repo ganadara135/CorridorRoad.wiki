@@ -15,9 +15,8 @@ This wiki is the practical guide for daily use and development.
 - Import terrain from point cloud CSV using DEM-style grid sampling.
 - Run design terrain and cut/fill analysis.
 
-> [Screenshot Needed] Workbench overview screen with main toolbar commands visible.
-> Suggested file: `wiki-home-workbench-overview.png`
->
+![Workbench overview screen with main toolbar commands visible](images/wiki-home-workbench-overview.png)
+
 > Wiki image link template:
 > `![Workbench Overview](images/wiki-home-workbench-overview.png)`
 

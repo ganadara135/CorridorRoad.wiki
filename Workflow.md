@@ -14,8 +14,7 @@ Validation:
 - Project object links are initialized.
 - Length scale and coordinate policy are confirmed before geometry creation.
 
-> [Screenshot Needed] Project tree immediately after setup.
-> Suggested file: `wiki-workflow-01-project-init.png`
+![Screenshot Needed Project tree immediately after setup](images/wiki-workflow-01-project-init.png)
 
 ## 2. Existing Terrain (EG)
 1. Run `Point Cloud DEM`.

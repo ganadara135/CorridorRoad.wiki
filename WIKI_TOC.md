@@ -31,7 +31,7 @@ This folder contains draft pages to publish to GitHub Wiki.
 
 ## Draft-to-Wiki Sync Notes
 1. Enable GitHub Wiki in repository settings first.
-2. Clone wiki repo: `https://github.com/<OWNER>/<REPO>.wiki.git`
+2. Clone wiki repo: `https://github.com/ganadara135/CorridorRoad.wiki.git`
 3. Copy files in `docs/wiki/*.md` to wiki repo root.
 4. Commit and push.
 
