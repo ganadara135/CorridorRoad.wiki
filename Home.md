@@ -31,7 +31,7 @@ This wiki is the practical guide for daily use and development.
 
 ## Questions And Support
 - If users or developers have questions about CorridorRoad, please ask in the project thread on the FreeCAD Forum:
-- https://forum.freecad.org/
+- https://forum.freecad.org/viewtopic.php?t=103783
 - Use the forum thread for usage questions, bug discussion, and development feedback.
 
 ## Core Pipeline
