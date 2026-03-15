@@ -2,6 +2,8 @@
 
 This page describes the standard end-to-end CorridorRoad workflow.
 
+For field-by-field explanations of task-panel options, see [Menu Reference](Menu-Reference).
+
 ## 1. Project Initialization
 1. `New Project`
 2. `Project Setup`
