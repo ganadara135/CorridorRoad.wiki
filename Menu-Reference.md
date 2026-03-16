@@ -213,11 +213,141 @@ Important behavior:
 > [Screenshot Needed] Edit PVI panel with PVI table and Generate FG options.
 > Suggested file: `wiki-menu-reference-edit-pvi.png`
 
+## 5. Edit Structures
+
+Use `Edit Structures` after `Generate Stations`.
+This panel creates or updates the `StructureSet` object that stores structure zones, structure station ranges, and simple 3D reference geometry.
+
+Important behavior:
+1. `StartStation`, `EndStation`, and `CenterStation` are station-combo values populated from `Stationing`.
+2. `Type`, `Side`, and `BehaviorMode` are controlled lists to keep structure behavior predictable.
+3. `Apply` writes the `StructureSet`, updates simple 3D solids, and links the result into `01_Inputs/Structures`.
+
+### Main Controls
+
+| Option | Meaning | How to use it |
+|---|---|---|
+| `Target StructureSet` | Chooses whether to edit an existing `StructureSet` or create a new one. | Use the existing set in a single-alignment workflow. Create a new one only when you intentionally want a separate structure dataset. |
+| `CSV File` | Optional path to a structure CSV file. | Use it when bulk-loading structure records instead of typing rows manually. |
+| `Browse CSV` | Opens a file chooser for structure CSV. | Recommended for standard sample/test workflows. |
+| `Load CSV` | Reads the CSV and fills the structure table. | Review the table before `Apply`. |
+| `Apply` | Saves the table into the active `StructureSet`, validates it, recomputes the document, and shows a status message. | Main execution button. |
+
+### Table Columns
+
+| Column | Meaning | How to use it |
+|---|---|---|
+| `Id` | Structure identifier. | Use a stable readable ID like `CULV-01` or `RW-02`. |
+| `Type` | Structure classification. | Allowed values are `crossing`, `culvert`, `retaining_wall`, `bridge_zone`, `abutment_zone`, `other`. |
+| `StartStation` | Structure influence start station. | Select from the generated station list when possible. |
+| `EndStation` | Structure influence end station. | Must be greater than or equal to `StartStation`. |
+| `CenterStation` | Main representative station for labeling and midpoint behavior. | Usually set to the center of the structure zone. |
+| `Side` | Which side of the alignment the structure belongs to. | Use `left`, `right`, `center`, or `both`. |
+| `Offset` | Lateral offset from the centerline. | Positive/negative placement depends on the resolved local section frame. Use `0` for center crossings. |
+| `Width` | Structure width or influence width. | Used for both simple 3D display and section overlay envelope. |
+| `Height` | Structure height or influence height. | Used for display and overlay envelope. |
+| `BottomElevation` | Explicit bottom elevation for display/overlay. | Use this when the structure invert or footing elevation is known. |
+| `Cover` | Cover depth used when bottom elevation is not specified. | Useful for culverts or buried crossings. |
+| `RotationDeg` | Rotation about the local vertical axis. | Leave `0` unless the structure should be rotated relative to alignment normal/tangent. |
+| `BehaviorMode` | Controls how the structure participates in section generation. | `tag_only` adds metadata only, `section_overlay` adds section-aware overlay behavior, `assembly_override` also enables section override logic. |
+| `CorridorMode` | Controls how the structure should be consumed by `Corridor Loft`. | `none` ignores corridor-level changes, `split_only` only splits loft spans, `skip_zone` omits the corridor body across the active structure span, and `notch` uses a notch-aware loft profile. In the current implementation, `notch` is mainly intended for `culvert` and `crossing`. |
+| `CorridorMargin` | Expands the corridor skip envelope beyond start/end station. | Use a small positive margin only when the skipped corridor zone should be slightly wider than the structure station range. |
+| `Notes` | Free-form notes. | Use for documentation and later review. |
+
+### Recommended Usage
+1. Generate stations first.
+2. Load `tests/samples/structure_utm_realistic_hilly.csv` or enter rows manually.
+3. Use `tag_only` for reference structures and `section_overlay`/`assembly_override` only where section behavior should change.
+4. Apply and verify that the `StructureSet` appears under `01_Inputs/Structures`.
+
+### Practical Notes
+1. A `retaining_wall` should usually use `left` or `right`, not `center`.
+2. A `culvert` or `crossing` usually makes more sense with `center` or `both`.
+3. If `BottomElevation` is empty, the display system falls back to centerline Z and `Cover`.
+4. The 3D solids created here are reference geometry, not final corridor boolean geometry.
+5. `CorridorMode` is now the main way to tell `Corridor Loft` whether a structure should only stabilize segmentation or actually omit a corridor span.
+
+> [Screenshot Needed] Edit Structures panel with sample rows loaded.
+> Suggested file: `wiki-menu-reference-edit-structures.png`
+
+## 6. Generate Sections: Structure Options
+
+The `Generate Sections` panel now includes structure-aware options that work with `StructureSet`.
+
+### Structure Integration Options
+
+| Option | Meaning | How to use it |
+|---|---|---|
+| `Use linked StructureSet` | Enables station merge and structure-aware section generation from `StructureSet`. | Turn this on when structures should influence section station selection or overlays. |
+| `Structure Source` | Chooses the source `StructureSet`. | Normally use the active project structure set. |
+| `Include start/end stations` | Adds structure start and end stations into the section station list. | Keep enabled in most workflows. |
+| `Include center stations` | Adds structure center stations into the section station list. | Keep enabled when you want a clear mid-structure section. |
+| `Include transition stations` | Adds transition stations before and after each structure zone. | Keep enabled in most workflows so section shape changes do not happen too abruptly at structure boundaries. |
+| `Auto transition distance` | Derives transition distance automatically from structure type and size. | Recommended default. It reduces manual tuning when different structure types need different boundary spacing. |
+| `Transition Distance` | Manual fallback distance used for transition stations when auto mode is off. | Turn off auto mode only when you need to force one fixed distance for all structure records. |
+| `Add structure tags to child sections` | Adds tags and metadata to child sections at structure-related stations. | Keep enabled if you want labels and tree identification. |
+| `Apply structure overrides` | Enables structure-type override logic during section build. | Turn this on when structure zones should constrain daylight/side-slope behavior. |
+
+### Corridor Loft Structure Options
+
+| Option | Meaning | How to use it |
+|---|---|---|
+| `Use structure corridor modes` | Reads `CorridorMode` from the linked `StructureSet` during corridor build. | Keep enabled if structures should affect the corridor body, not just sections. |
+| `Default structure corridor mode` | Fallback mode used when a structure record does not specify `CorridorMode`. | `split_only` is the safe default. Use `skip_zone` only when missing corridor modes should still create corridor gaps. |
+| `Notch transition scale` | Scales how gradually a notch ramps in and out around transition stations. | Start with `1.0`. Increase it for a longer, softer notch transition; reduce it if the notch should reach full effect more quickly. |
+
+Recommended user policy:
+1. `culvert`, `crossing` -> `notch`
+2. `bridge_zone`, `abutment_zone` -> `skip_zone`
+3. `retaining_wall` -> `split_only`
+
+### Override Policy Summary
+
+| Structure Type | Current Section Override Behavior |
+|---|---|
+| `crossing` | Affects both sides; replaces daylight-driven side slopes with short flat bench-like side segments through the active zone. |
+| `culvert` | Affects both sides; behaves like a crossing and keeps a wider flat bench around the structure envelope instead of full daylight slopes. |
+| `retaining_wall` | Affects only the declared side; replaces that side with a short steep wall-like segment while the opposite side can stay normal. |
+| `bridge_zone` | Affects both sides conservatively; trims side-slope reach and disables daylight so the section remains loft-stable near the zone. |
+| `abutment_zone` | Affects both sides conservatively; trims side-slope reach and disables daylight so the section remains loft-stable near the zone. |
+| `other` | No special type logic beyond the selected `BehaviorMode`. |
+
+### Auto Transition Distance Rules
+
+When `Auto transition distance` is enabled, the current default rules are:
+
+| Structure Type | Auto Rule |
+|---|---|
+| `culvert`, `crossing` | `max(5 m, 0.75 x Width, 1.50 x Height)` |
+| `retaining_wall` | `max(3 m, 0.50 x Width, 1.00 x Height)` |
+| `bridge_zone`, `abutment_zone` | `max(10 m, 0.50 x Width, 1.00 x Height)` |
+| `other` | `max(5 m, 0.50 x Width, 1.00 x Height)` |
+
+Interpretation:
+1. Crossing-like structures use a moderate transition so section shape and daylight do not change too abruptly at entry and exit.
+2. Retaining walls usually need a shorter transition because only one side is typically constrained.
+3. Bridge and abutment zones use longer transition spacing because their influence is usually wider and more conservative.
+4. If project `Length Scale` is not meter-native, the actual stored internal distance scales automatically.
+
+When to override manually:
+1. The structure boundary still looks too abrupt even with auto mode on.
+2. The structure influence should be much tighter than its displayed width.
+3. You want a uniform transition distance for all structures in a specific test case.
+
+### Output To Expect
+1. Standard section children continue to appear under `Sections`.
+2. Structure overlay objects appear under `Structure Sections`.
+3. `SectionSet.Status` reports merged structure count and override hit count.
+4. `CorridorLoft` can report `Notch-aware stations` and `Closed profile schema` when a notch-aware loft profile is used.
+
+> [Screenshot Needed] Generate Sections panel with StructureSet options expanded.
+> Suggested file: `wiki-menu-reference-generate-sections-structures.png`
+
 ## Suggested Reading Order
 1. Start with [Quick Start](Quick-Start).
 2. Use [Workflow](Workflow) for command order.
 3. Use this page when you need field-by-field option meaning.
-4. Use [Troubleshooting](Troubleshooting) when sampled EG/FG output is incomplete or inconsistent.
+4. Use [Troubleshooting](Troubleshooting) when sampled EG/FG or structure-aware output is incomplete or inconsistent.
 
 ---
 Last verified with commit: `<fill-after-release>`
