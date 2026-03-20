@@ -233,6 +233,7 @@ Important behavior:
 | `Browse CSV` | Opens a file chooser for structure CSV. | Recommended for standard sample/test workflows. |
 | `Load CSV` | Reads the CSV and fills the structure table. | Review the table before `Apply`. |
 | `Browse Shape` | Opens a file chooser for the selected row's external shape source. | Supports `.step`, `.brep`, and `.FCStd`. For `FCStd`, append `#ObjectName` in `ShapeSourcePath`. |
+| `Pick FCStd Object` | Opens an object picker for the selected `.FCStd` source. | After selecting the `.FCStd` file, use this to choose a shape-bearing object and automatically fill `ShapeSourcePath` as `path.FCStd#ObjectName`. |
 | `Apply` | Saves the table into the active `StructureSet`, validates it, recomputes the document, and shows a status message. | Main execution button. |
 
 ### Table Columns
@@ -275,6 +276,8 @@ Important behavior:
 5. Apply and verify that the `StructureSet` appears under `01_Inputs/Structures`.
 6. If you use `GeometryMode=external_shape`, replace placeholder sample paths with real local `.step`, `.brep`, or `.FCStd#ObjectName` sources before `Apply`.
 7. If `Apply` reports `frame source=alignment`, run `3D Centerline` again and re-apply the structure set.
+8. For `FCStd`, the easiest path is `Browse Shape` -> `Pick FCStd Object`.
+9. `GeometryMode=external_shape` is currently for realistic structure display/reference placement; earthwork still follows type-based rules.
 
 ### Practical Notes
 1. A `retaining_wall` should usually use `left` or `right`, not `center`.
@@ -285,6 +288,7 @@ Important behavior:
 6. `GeometryMode=template` currently improves 3D display and `Structure Sections` overlay quality first; it does not yet imply full corridor boolean consumption.
 7. `GeometryMode=external_shape` currently supports first-pass placement of local `STEP`/`BREP` files and `FCStd#ObjectName` links, and falls back to safe `box` geometry if the source cannot be loaded.
 8. `ShapeSourcePath` cell color is part of the workflow: green means the source file exists, red means the path or FCStd object reference still needs attention.
+9. Even when `external_shape` is displayed correctly, current earthwork still uses the structure `Type` and simple dimensional fields rather than the true imported solid.
 
 ### Current Template Support
 
