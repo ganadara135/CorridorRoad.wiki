@@ -87,6 +87,8 @@ Recommended sample:
 - `tests/samples/structure_utm_realistic_hilly_external_shape.csv`
 - `tests/samples/structure_utm_realistic_hilly_station_profile_headers.csv`
 - `tests/samples/structure_utm_realistic_hilly_station_profile_points.csv`
+- `tests/samples/structure_utm_realistic_hilly_mixed.csv`
+- `tests/samples/structure_utm_realistic_hilly_mixed_profile_points.csv`
 
 Output:
 - `StructureSet` under `01_Inputs/Structures`
@@ -100,7 +102,8 @@ Validation:
 - For `FCStd`, the expected form is `C:/path/model.FCStd#ObjectName`.
 - For `FCStd`, the easiest workflow is `Browse Shape` -> `Pick FCStd Object`.
 - If `Apply` reports `frame source=alignment`, re-run `3D Centerline` and apply the structure set again.
-- If you are testing station-profile-driven structures, remember that the current task panel edits only the base structure headers. The station-profile point CSV is a reference dataset for property-driven or scripted setup rather than a direct `Load CSV` path in the current UI.
+- If you are testing station-profile-driven structures, load the base structure CSV first, then use `Load Profile CSV`.
+- The lower station-profile table follows the currently selected structure row in the upper table.
 
 ![Screenshot Needed] Edit Structures task panel with station combo boxes and sample rows.
 > Suggested file: `wiki-workflow-04a-structures-editor.png`

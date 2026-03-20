@@ -234,6 +234,8 @@ Important behavior:
 | `Load CSV` | Reads the CSV and fills the structure table. | Review the table before `Apply`. |
 | `Browse Shape` | Opens a file chooser for the selected row's external shape source. | Supports `.step`, `.brep`, and `.FCStd`. For `FCStd`, append `#ObjectName` in `ShapeSourcePath`. |
 | `Pick FCStd Object` | Opens an object picker for the selected `.FCStd` source. | After selecting the `.FCStd` file, use this to choose a shape-bearing object and automatically fill `ShapeSourcePath` as `path.FCStd#ObjectName`. |
+| `Browse Profile CSV` | Opens a file chooser for station-profile control-point CSV data. | Use after loading or defining the base structure rows. |
+| `Load Profile CSV` | Reads the station-profile CSV and stores control points for later apply. | Load the base structure CSV first, then the profile CSV. |
 | `Apply` | Saves the table into the active `StructureSet`, validates it, recomputes the document, and shows a status message. | Main execution button. |
 
 ### Table Columns
@@ -291,12 +293,13 @@ Important behavior:
 9. Even when `external_shape` is displayed correctly, current earthwork still uses the structure `Type` and simple dimensional fields rather than the true imported solid.
 
 ### Advanced: Station-Profile Data
-The runtime now supports variable-size structures driven by station control points, but this is still an advanced workflow.
+The runtime now supports variable-size structures driven by station control points, and `Edit Structures` now exposes this through a second linked table.
 
 Current status:
-1. `Edit Structures` edits the base structure header rows only.
-2. Station-profile control points are stored on the `StructureSet` data model, not in a dedicated task-panel grid yet.
-3. The runtime already consumes station-profile values for:
+1. The upper table edits base structure header rows.
+2. The lower table shows station-profile control points for the currently selected structure row.
+3. `Load Profile CSV` populates the same backing data used by the lower table.
+4. The runtime already consumes station-profile values for:
    - 3D structure display
    - `Structure Sections` overlays
    - section overrides / earthwork
@@ -305,7 +308,8 @@ Current status:
 Current practical workflow:
 1. Use `tests/samples/structure_utm_realistic_hilly_station_profile_headers.csv` as the base structure-header reference.
 2. Use `tests/samples/structure_utm_realistic_hilly_station_profile_points.csv` as the companion station-profile reference.
-3. Treat these files as reference data for property-driven or scripted setup until a dedicated profile-table editor is added.
+3. Or use `tests/samples/structure_utm_realistic_hilly_mixed.csv` and `tests/samples/structure_utm_realistic_hilly_mixed_profile_points.csv` for one combined multi-structure test set.
+4. Select a structure in the upper table to inspect or edit only that structure's profile rows in the lower table.
 
 ### Current Template Support
 

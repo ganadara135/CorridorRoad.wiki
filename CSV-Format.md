@@ -156,6 +156,8 @@ Current limits:
 Recommended sample files:
 - `tests/samples/structure_utm_realistic_hilly_station_profile_headers.csv`
 - `tests/samples/structure_utm_realistic_hilly_station_profile_points.csv`
+- `tests/samples/structure_utm_realistic_hilly_mixed.csv`
+- `tests/samples/structure_utm_realistic_hilly_mixed_profile_points.csv`
 
 > [Screenshot Needed] Structure Sections overlays showing station-profile-driven size changes.
 > Suggested file: `wiki-csv-structure-station-profile-overlays.png`
