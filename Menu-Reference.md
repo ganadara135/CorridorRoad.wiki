@@ -290,6 +290,23 @@ Important behavior:
 8. `ShapeSourcePath` cell color is part of the workflow: green means the source file exists, red means the path or FCStd object reference still needs attention.
 9. Even when `external_shape` is displayed correctly, current earthwork still uses the structure `Type` and simple dimensional fields rather than the true imported solid.
 
+### Advanced: Station-Profile Data
+The runtime now supports variable-size structures driven by station control points, but this is still an advanced workflow.
+
+Current status:
+1. `Edit Structures` edits the base structure header rows only.
+2. Station-profile control points are stored on the `StructureSet` data model, not in a dedicated task-panel grid yet.
+3. The runtime already consumes station-profile values for:
+   - 3D structure display
+   - `Structure Sections` overlays
+   - section overrides / earthwork
+   - corridor `notch` handling
+
+Current practical workflow:
+1. Use `tests/samples/structure_utm_realistic_hilly_station_profile_headers.csv` as the base structure-header reference.
+2. Use `tests/samples/structure_utm_realistic_hilly_station_profile_points.csv` as the companion station-profile reference.
+3. Treat these files as reference data for property-driven or scripted setup until a dedicated profile-table editor is added.
+
 ### Current Template Support
 
 | Template | Current behavior |
