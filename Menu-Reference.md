@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: LGPL-2.1-or-later -->
+<!-- SPDX-FileNotice: Part of the Corridor Road addon. -->
+
 # Menu Reference
 
 This page explains the main task panels used early in the CorridorRoad workflow.
@@ -21,6 +24,8 @@ Important behavior:
 | `Length Scale` | Internal units per meter. `1.0` means meter-native. Larger values such as `1000.0` mean the model uses millimeter-like internal units. | Set this once at the start of the project. Other tools such as DEM import and PVI scaling follow this value. Changing it after data already exists can create inconsistencies. |
 | `Design Standard` | Stores the selected road design standard on the project. | Use the standard that should control alignment/design checks. Even if the current stage is mostly geometric, keep this consistent for later validation work. |
 | `CRS / EPSG` | Coordinate system identifier, for example `EPSG:5186`. | Use this when working with UTM or real-world survey coordinates. It is metadata plus a strong workflow hint for coordinate-sensitive tasks. |
+| `Coordinate Workflow` | Recommended coordinate-input policy for downstream task panels. | `World-first` is recommended when `CRS / EPSG` is set. `Local-first` is recommended when the project stays in local engineering coordinates. `Custom` keeps the project metadata but stops pushing one policy as the main recommendation. |
+| `Auto-apply recommended modes in task panels` | Controls whether task panels should use the workflow recommendation as their initial coordinate mode. | Keep this enabled for a consistent project-wide policy. Turn it off only when each task panel should decide its own coordinate mode manually. |
 | `Horizontal Datum` | Horizontal datum text metadata. | Optional. Fill it when the survey or project requires explicit datum documentation. |
 | `Vertical Datum` | Vertical datum text metadata. | Optional. Fill it when elevations must be traceable to a known datum. |
 | `Project Origin E` | World easting origin of the project anchor point. | Use this when converting between local model coordinates and world coordinates. |
@@ -38,14 +43,18 @@ Important behavior:
 ### Recommended Usage
 1. Set `Length Scale` first.
 2. Enter `CRS / EPSG` and origin values if the workflow uses real-world coordinates.
-3. Leave local origins at zero unless you deliberately want an offset local model.
-4. Apply once and confirm imports behave correctly.
-5. Lock the setup after the coordinate policy is confirmed.
+3. Confirm `Coordinate Workflow`.
+4. In most survey/UTM jobs, use `World-first`.
+5. In simple local test files, use `Local-first`.
+6. Leave local origins at zero unless you deliberately want an offset local model.
+7. Apply once and confirm imports behave correctly.
+8. Lock the setup after the coordinate policy is confirmed.
 
 ### Practical Notes
 1. If point cloud CSV is in UTM, `Project Setup` should usually be completed before `Import PointCloud DEM`.
 2. If alignment and terrain appear shifted, check `Project Origin`, `Local Origin`, and `North Rotation` before changing other tools.
-3. `Setup Status` is useful for team workflow, but it does not prevent generation commands by itself.
+3. If `Auto-apply recommended modes in task panels` is enabled, `Import PointCloud DEM`, `Alignment`, `Edit Profiles`, `Generate Sections`, `Design Terrain`, and `Cut/Fill Calc` will start from the workflow recommendation.
+4. `Setup Status` is useful for team workflow, but it does not prevent generation commands by itself.
 
 > [Screenshot Needed] Project Setup panel with coordinate fields filled.
 > Suggested file: `wiki-menu-reference-project-setup.png`
@@ -70,6 +79,10 @@ Important behavior:
 | `CSV has header row` | Tells the importer whether the first row is a header. | Keep enabled for normal CSV files. Disable only for raw data files with no header row. |
 | `Coordinate Setup` | Read-only hint showing the active coordinate context. | Use it as a sanity check before import, especially when using `World` coordinates. |
 | `Refresh Context` | Reloads project and DEM object state into the panel. | Useful after changing project setup or DEM properties elsewhere. |
+
+Practical default note:
+1. When `Project Setup` is `World-first`, a new DEM import panel now defaults `Input Coords` to `World`.
+2. When `Project Setup` is `Local-first`, it defaults to `Local`.
 
 ### DEM Options
 
@@ -402,13 +415,30 @@ When to override manually:
 
 | Option | Meaning | How to use it |
 |---|---|---|
+| `Preset` | Built-in starter configuration such as `2-Lane Rural`, `Urban Complete Street`, or `Road With Ditch`. | Choose a preset when you want a fast starting point before manual edits. |
+| `Load Preset` | Loads the selected built-in preset into the component table. | Useful when you want to start from a known cross-section pattern instead of a blank table. |
 | `Component CSV` | Path to the typical-section component CSV. | Select one of the sample files or your own CSV. |
 | `Browse CSV` | Opens a file chooser for a typical-section CSV. | Recommended first step for sample-driven testing. |
 | `Load CSV` | Reads the CSV and fills the component table. | Review or adjust rows before `Apply`. |
+| `Save Component CSV` | Writes the current component table back to CSV. | Use when you want to keep an edited template as a reusable file. |
 | `Pavement CSV` | Path to the pavement-layer CSV for the same typical section. | Use when you want to track pavement thickness data with the section template. |
 | `Browse Pavement CSV` | Opens a file chooser for a pavement-layer CSV. | Select the sample pavement CSV or your own layer stack file. |
 | `Load Pavement CSV` | Reads the pavement CSV and fills the lower pavement table. | Review or adjust layers before `Apply`. |
+| `Save Pavement CSV` | Writes the current pavement-layer table back to CSV. | Use when you want to reuse the same pavement stack in another template. |
 | `Apply` | Saves the component rows into the active `TypicalSectionTemplate`. | Main execution button. |
+
+### Editing Buttons
+
+| Option | Meaning | How to use it |
+|---|---|---|
+| `Add Lane` / `Add Shoulder` / `Add Curb` / `Add Ditch` / `Add Bench` | Inserts a pre-filled component row with sensible defaults. | Fastest way to build a section without starting from a blank row. |
+| `Add Row` | Adds a blank component row. | Use for uncommon component combinations or detailed manual input. |
+| `Remove Row` | Removes the selected component row. | If no row is selected, remove the last row. |
+| `Move Up` / `Move Down` | Reorders the selected component row in the table. | Useful when the visual build order should change without retyping `Order`. |
+| `Mirror Left -> Right` | Copies the selected left-side row to the right side. | Best for lane/shoulder/gutter/ditch/bench rows when building symmetric sections. |
+| `Mirror Right -> Left` | Copies the selected right-side row to the left side. | Use for the reverse direction when the right side is already defined. |
+| `Sort by Order` | Sorts rows by `Order`, then side/id. | Use after large edits or imports to restore predictable build order. |
+| `Add Layer` / `Remove Layer` | Adds or removes pavement-layer rows. | Use after setting up the top profile when pavement data should also be tracked. |
 
 ### Supported CSV Columns
 
@@ -437,7 +467,9 @@ When to override manually:
 2. `ditch` currently creates a simple sag/V-style break.
 3. `bench` currently acts as a flat platform segment.
 4. Pavement layers are currently data-only and tracked as total thickness/result metadata.
-5. To consume the template in actual section generation, use `Generate Sections` with `Use Typical Section Template`.
+5. The panel now includes a `Summary` group that reports current component count, top width, edge types, and pavement total thickness before `Apply`.
+6. Type-aware tooltips and cell tinting are used to show whether `CrossSlopePct` or `Height` is the more important field for each component type.
+7. To consume the template in actual section generation, use `Generate Sections` with `Use Typical Section Template`.
 
 ## Suggested Reading Order
 1. Start with [Quick Start](Quick-Start).

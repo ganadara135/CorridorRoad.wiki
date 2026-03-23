@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: LGPL-2.1-or-later -->
+<!-- SPDX-FileNotice: Part of the Corridor Road addon. -->
+
 # Quick Start
 
 This page gets you from empty document to visible corridor output quickly.
@@ -21,6 +24,8 @@ Create a minimal but realistic run using sample point cloud and alignment CSV fi
    - [Screenshot Needed] New project tree created.
    - Suggested file: `wiki-quickstart-step1-new-project.png`
 2. Run `Project Setup` and confirm project defaults.
+3. If `CRS / EPSG` is filled, keep `Coordinate Workflow = World-first`.
+4. If the project stays in local engineering coordinates, use `Coordinate Workflow = Local-first`.
    - Check design standard and coordinate setup lock status.
    - [Screenshot Needed] Project Setup panel.
    - Suggested file: `wiki-quickstart-step2-project-setup.png`
