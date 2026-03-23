@@ -59,7 +59,38 @@ Important behavior:
 > [Screenshot Needed] Project Setup panel with coordinate fields filled.
 > Suggested file: `wiki-menu-reference-project-setup.png`
 
-## 2. Import PointCloud DEM
+## 2. Edit Alignment
+
+Use `Edit Alignment` to create or update the horizontal alignment from table rows, CSV input, sketch geometry, or built-in starter presets.
+
+Important behavior:
+1. The alignment table always stores the values currently shown in the panel coordinate mode.
+2. Built-in presets are defined as local pattern rows.
+3. If `Coord Input = World (E/N)`, `Load Preset` converts those local preset rows through the active `Project Setup`.
+4. CSV import remains the main path for real survey or design data; presets are meant for quick starts and test geometry.
+
+### Alignment Source Options
+
+| Option | Meaning | How to use it |
+|---|---|---|
+| `Alignment` | Selects which `HorizontalAlignment` object will be edited. | Choose an existing alignment or let `Apply Alignment` create one when none exists and creation is enabled. |
+| `Sketch` | Selects a sketch for sketch-based row generation. | Use when you already drafted a path in a FreeCAD sketch and want starter IP rows from it. |
+| `Load from Sketch` | Reads the selected sketch into the alignment table. | Good for fast concept geometry. Review radii and transitions after loading. |
+| `CSV` / `Browse CSV` / `Load from CSV` | Reads alignment rows from a CSV file. | Use this for real project data or repeatable exchange files. |
+| `Preset` | Built-in starter geometry such as `Simple Tangent`, `Single Curve`, `S-C-S Curve`, `Reverse Curve`, or `Sample Local Alignment`. | Use when you want to start from a known local-pattern geometry instead of a blank table. |
+| `Load Preset` | Loads the selected preset into the alignment table. | In `Local (X/Y)` mode the preset rows are inserted directly. In `World (E/N)` mode they are converted using the active `Project Setup`. |
+| `Coord Input` | Declares whether the table currently represents local or world coordinates. | Keep this consistent with the source you are loading or the way you want presets to be converted. |
+| `Save CSV` | Writes the current table rows back to a CSV file. | Useful after starting from a preset and refining it into reusable project data. |
+
+### Practical Notes
+1. Presets are best thought of as pattern starters, not authoritative survey coordinates.
+2. If the project uses `World-first`, preset loading is still safe because the conversion uses `Project Origin`, `Local Origin`, and `North Rotation`.
+3. If a preset lands outside the terrain or expected project area, check the current `Coord Input` and `Project Setup` rotation/origin values first.
+
+> [Screenshot Needed] Alignment editor showing the Preset combo, Load Preset, and Coord Input.
+> Suggested file: `wiki-menu-reference-alignment-preset.png`
+
+## 3. Import PointCloud DEM
 
 Use `Import PointCloud DEM` to turn point cloud CSV data into a DEM-style mesh terrain for EG sampling, daylight reference, and terrain-based analysis.
 
@@ -118,7 +149,7 @@ Practical default note:
 > [Screenshot Needed] PointCloud DEM panel with source and DEM options visible.
 > Suggested file: `wiki-menu-reference-pointcloud-dem.png`
 
-## 3. Edit Profiles
+## 4. Edit Profiles
 
 Use `Edit Profiles` to manage station-based EG/FG profile data.
 This panel is where station lists, sampled EG values, manual FG values, and FG-from-VerticalAlignment behavior come together.

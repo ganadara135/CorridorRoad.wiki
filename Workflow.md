@@ -46,8 +46,10 @@ DEM tuning note:
 
 ## 3. Horizontal Geometry
 1. Open `Alignment`.
-2. Import CSV or edit table (IP, radius, transition).
-3. Apply alignment.
+2. Import CSV, load a built-in `Preset`, or edit the table directly (IP, radius, transition).
+3. Presets are stored as local-pattern rows.
+4. If `Coord Input` is currently `World (E/N)`, `Load Preset` converts those local rows through the active `Project Setup`.
+5. Apply alignment.
 
 Output:
 - Horizontal alignment with key stations
@@ -55,6 +57,7 @@ Output:
 Validation:
 - IP/radius/transition interpretation is correct.
 - Alignment path is inside terrain bounds.
+- If a preset was used in `World` mode, the loaded coordinates should still fall inside terrain coverage and match the project origin/rotation policy.
 
 ![Imported alignment geometry and key points](images/wiki-workflow-03-horizontal-alignment.png)
 ![Imported alignment geometry and key points](images/wiki-workflow-03-horizontal-alignment_2.png)
