@@ -343,6 +343,7 @@ Important behavior:
 8. `ShapeSourcePath` cell color is part of the workflow: green means the source file exists, red means the path or FCStd object reference still needs attention.
 9. Even when `external_shape` is displayed correctly, current earthwork still uses the structure `Type` and simple dimensional fields rather than the true imported solid.
 10. The selected-structure summary now reports the interpreted earthwork behavior and the current validation state.
+11. Upper-table context changes are now driven by explicit row press/click; the workflow no longer depends on hover.
 
 ### Advanced: Station-Profile Data
 The runtime now supports variable-size structures driven by station control points, and `Edit Structures` now exposes this through a second linked table.
@@ -357,6 +358,7 @@ Current status:
    - section overrides / earthwork
    - corridor `notch` handling
 5. The lower table now also supports `Sort by Station`, `Duplicate Profile Row`, `Add Midpoint`, and `Delete All for Selected`.
+6. A `Profile Preset` row above the lower table can generate starter control points directly from the currently selected structure span and dimensions.
 
 Current practical workflow:
 1. Use `tests/samples/structure_utm_realistic_hilly_station_profile_headers.csv` as the base structure-header reference.

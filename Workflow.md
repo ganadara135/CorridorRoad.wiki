@@ -117,6 +117,7 @@ Validation:
 - If you are testing station-profile-driven structures, load the base structure CSV first, then use `Load Profile CSV`.
 - The lower station-profile table follows the currently selected structure row in the upper table.
 - The lower station-profile table now also supports `Sort by Station`, `Duplicate Profile Row`, `Add Midpoint`, and `Delete All for Selected`.
+- The `Profile Preset` line above the lower table can generate starter variable-size control points directly from the selected structure span.
 - The validation summary at the bottom now gives a quick `OK / warning / error` view before you apply.
 
 ![Screenshot Needed] Edit Structures task panel with station combo boxes and sample rows.
@@ -149,6 +150,7 @@ Current notes:
 5. The editor now supports `Save Component CSV` and `Save Pavement CSV` so edited templates can be reused.
 6. Type-aware tooltips and field tinting help show whether `CrossSlopePct` or `Height` matters more for the selected component.
 7. Pavement totals are stored on the template as `PavementTotalThickness`.
+8. Pavement preview offset wires were removed, so reopening the panel and applying the template should stay lighter than before.
 
 ![Screenshot Needed] StructureSet visible in 3D view and input tree.
 > Suggested file: `wiki-workflow-04a-structures-3d.png`

@@ -128,6 +128,7 @@ Current workflow:
 - Then use `Browse Profile CSV` -> `Load Profile CSV`.
 - The lower table shows the station-profile rows for the currently selected structure.
 - The lower table also supports `Sort by Station`, `Duplicate Profile Row`, `Add Midpoint`, and `Delete All for Selected`.
+- The `Profile Preset` controls above the lower table can create starter control points directly from the selected structure row.
 
 Recommended header:
 `StructureId,Station,Offset,Width,Height,BottomElevation,Cover,WallThickness,FootingWidth,FootingThickness,CapHeight,CellCount`
@@ -243,6 +244,7 @@ Current notes:
 2. Current supported layer types are `surface`, `binder`, `base`, `subbase`, `subgrade`.
 3. Current result fields include `PavementLayerCount`, `EnabledPavementLayerCount`, and `PavementTotalThickness`.
 4. These values currently propagate to `SectionSet`, `Corridor Loft`, and `Design Grading Surface`.
+5. Pavement preview offset wires were removed; pavement data remains available through the stored layer rows and total thickness summary.
 
 ## 4. Import Validation Checklist
 1. Header names match exactly.
