@@ -12,6 +12,7 @@ For field-by-field explanations of task-panel options, see [Menu Reference](Menu
 2. `Project Setup`
 3. If `CRS / EPSG` is set, keep the recommended default `Coordinate Workflow = World-first`.
 4. If the project is a local test/concept model with no real-world CRS, keep `Coordinate Workflow = Local-first`.
+5. Use the editable `CRS / EPSG` preset combo when a built-in code matches your project, or type a custom EPSG code directly when needed.
 
 Output:
 - Fixed project tree
@@ -48,8 +49,9 @@ DEM tuning note:
 1. Open `Alignment`.
 2. Import CSV, load a built-in `Preset`, or edit the table directly (IP, radius, transition).
 3. Presets are stored as local-pattern rows.
-4. If `Coord Input` is currently `World (E/N)`, `Load Preset` converts those local rows through the active `Project Setup`.
-5. Apply alignment.
+4. `Preset Placement` defaults to `Center on terrain`, so starter geometry is usually moved into the current terrain extent automatically.
+5. If `Coord Input` is currently `World (E/N)`, `Load Preset` converts those local rows through the active `Project Setup`.
+6. Apply alignment.
 
 Output:
 - Horizontal alignment with key stations
@@ -90,8 +92,9 @@ If profile EG contains many blanks or `0` values:
 3. Use the compact upper table for overview, and use `Selected Structure Details` for advanced fields.
 4. If needed, use `Columns: Template / External Shape / Advanced` to temporarily reveal grouped columns in the upper table.
 5. Use `Add Common Structure`, `Clone Selected`, or `Preset -> Load Preset` when you want to build a starter structure set quickly.
-6. Apply the `StructureSet`.
-7. If you already have profile/centerline data, run `3D Centerline` first or re-run it before re-applying structures so 3D placement uses the latest centerline frame.
+6. Use `Profile Preset -> Load Profile Preset` when the selected structure needs starter station-control points without preparing a separate profile CSV.
+7. Apply the `StructureSet`.
+8. If you already have profile/centerline data, run `3D Centerline` first or re-run it before re-applying structures so 3D placement uses the latest centerline frame.
 
 Recommended sample:
 - `tests/samples/structure_utm_realistic_hilly.csv`
@@ -128,7 +131,7 @@ Validation:
 2. Either choose a built-in `Preset`, use the quick-add buttons (`Add Lane`, `Add Shoulder`, `Add Curb`, `Add Ditch`, `Add Bench`), or load rows with `Browse CSV` -> `Load CSV`.
 3. If the section is symmetric, use `Mirror Left -> Right` or `Mirror Right -> Left` to copy edge rows quickly.
 4. Use `Move Up`, `Move Down`, or `Sort by Order` to clean up the component order.
-5. Optionally load pavement layers with `Browse Pavement CSV` -> `Load Pavement CSV`.
+5. Optionally load pavement layers with either `Preset -> Load Pavement Preset` or `Browse Pavement CSV` -> `Load Pavement CSV`.
 6. Check the `Summary` panel for top width, edge types, and pavement total thickness.
 7. Click `Apply`.
 
