@@ -128,7 +128,7 @@ Validation:
 
 ## 4B. Typical Section
 1. Run `Typical Section`.
-2. Either choose a built-in `Preset`, use the quick-add buttons (`Add Lane`, `Add Shoulder`, `Add Curb`, `Add Ditch`, `Add Bench`), or load rows with `Browse CSV` -> `Load CSV`.
+2. Either choose a built-in `Preset`, use the quick-add buttons (`Add Lane`, `Add Shoulder`, `Add Curb`, `Add Ditch`, `Add Berm`), or load rows with `Browse CSV` -> `Load CSV`.
 3. If the section is symmetric, use `Mirror Left -> Right` or `Mirror Right -> Left` to copy edge rows quickly.
 4. Use `Move Up`, `Move Down`, or `Sort by Order` to clean up the component order.
 5. Optionally load pavement layers with either `Preset -> Load Pavement Preset` or `Browse Pavement CSV` -> `Load Pavement CSV`.
@@ -148,7 +148,7 @@ Current output:
 Current notes:
 1. `TypicalSectionTemplate` defines the finished-grade top profile.
 2. `AssemblyTemplate` still provides corridor depth, side slopes, and daylight defaults.
-3. `ditch`, `curb`, and `bench` now affect the preview profile with dedicated break behavior.
+3. `ditch`, `curb`, and `berm` now affect the preview profile with dedicated break behavior.
 4. Pavement layers can be loaded separately with `Browse Pavement CSV` -> `Load Pavement CSV`.
 5. The editor now supports `Save Component CSV` and `Save Pavement CSV` so edited templates can be reused.
 6. Type-aware tooltips and field tinting help show whether `CrossSlopePct` or `Height` matters more for the selected component.
@@ -268,7 +268,7 @@ Current override policy by structure type:
 1. `culvert`, `crossing`
    - Affect both sides of the section.
    - Daylight is disabled through the structure zone.
-   - Both sides are converted to short flat bench-like segments so the section still reads as a constrained crossing zone without breaking loft stability.
+   - Both sides are converted to short flat berm-like segments so the section still reads as a constrained crossing zone without breaking loft stability.
 2. `retaining_wall`
    - Affects the declared side only (`left` or `right`).
    - The wall side is converted to a short steep wall-like segment.
@@ -307,7 +307,7 @@ External-shape earthwork note:
 2. `Sections`, `Design Grading Surface`, and `Corridor Loft` still use type-based rules for earthwork.
 3. Use `external_shape` when you need realistic structure appearance and placement, but do not expect the imported STEP/BREP/FCStd solid to define the actual earthwork cut shape yet.
 4. Current type-driven earthwork intent is:
-   - `culvert`, `crossing` -> notch / bench style crossing rules
+   - `culvert`, `crossing` -> notch / flat berm-style crossing rules
    - `retaining_wall` -> one-side retaining-wall rule
    - `bridge_zone`, `abutment_zone` -> trim / split / skip zone rules
 

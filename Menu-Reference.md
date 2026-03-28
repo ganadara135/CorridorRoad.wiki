@@ -415,8 +415,8 @@ Recommended user policy:
 
 | Structure Type | Current Section Override Behavior |
 |---|---|
-| `crossing` | Affects both sides; replaces daylight-driven side slopes with short flat bench-like side segments through the active zone. |
-| `culvert` | Affects both sides; behaves like a crossing and keeps a wider flat bench around the structure envelope instead of full daylight slopes. |
+| `crossing` | Affects both sides; replaces daylight-driven side slopes with short flat berm-like side segments through the active zone. |
+| `culvert` | Affects both sides; behaves like a crossing and keeps a wider flat berm around the structure envelope instead of full daylight slopes. |
 | `retaining_wall` | Affects only the declared side; replaces that side with a short steep wall-like segment while the opposite side can stay normal. |
 | `bridge_zone` | Affects both sides conservatively; trims side-slope reach and disables daylight so the section remains loft-stable near the zone. |
 | `abutment_zone` | Affects both sides conservatively; trims side-slope reach and disables daylight so the section remains loft-stable near the zone. |
@@ -479,11 +479,11 @@ When to override manually:
 
 | Option | Meaning | How to use it |
 |---|---|---|
-| `Add Lane` / `Add Shoulder` / `Add Curb` / `Add Ditch` / `Add Bench` | Inserts a pre-filled component row with sensible defaults. | Fastest way to build a section without starting from a blank row. |
+| `Add Lane` / `Add Shoulder` / `Add Curb` / `Add Ditch` / `Add Berm` | Inserts a pre-filled component row with sensible defaults. | Fastest way to build a section without starting from a blank row. |
 | `Add Row` | Adds a blank component row. | Use for uncommon component combinations or detailed manual input. |
 | `Remove Row` | Removes the selected component row. | If no row is selected, remove the last row. |
 | `Move Up` / `Move Down` | Reorders the selected component row in the table. | Useful when the visual build order should change without retyping `Order`. |
-| `Mirror Left -> Right` | Copies the selected left-side row to the right side. | Best for lane/shoulder/gutter/ditch/bench rows when building symmetric sections. |
+| `Mirror Left -> Right` | Copies the selected left-side row to the right side. | Best for lane/shoulder/gutter/ditch/berm rows when building symmetric sections. |
 | `Mirror Right -> Left` | Copies the selected right-side row to the left side. | Use for the reverse direction when the right side is already defined. |
 | `Sort by Order` | Sorts rows by `Order`, then side/id. | Use after large edits or imports to restore predictable build order. |
 | `Add Layer` / `Remove Layer` | Adds or removes pavement-layer rows. | Use after setting up the top profile when pavement data should also be tracked. |
@@ -493,7 +493,7 @@ When to override manually:
 | Column | Meaning |
 |---|---|
 | `Id` | Component identifier |
-| `Type` | `lane`, `shoulder`, `median`, `sidewalk`, `bike_lane`, `curb`, `green_strip`, `gutter`, `ditch`, `bench` |
+| `Type` | `lane`, `shoulder`, `median`, `sidewalk`, `bike_lane`, `curb`, `green_strip`, `gutter`, `ditch`, `berm` |
 | `Side` | `left`, `right`, `center`, `both` |
 | `Width` | Component width |
 | `CrossSlopePct` | Cross slope (%) |
@@ -513,7 +513,8 @@ When to override manually:
 
 1. `curb` currently creates a vertical step plus top width.
 2. `ditch` currently creates a simple sag/V-style break.
-3. `bench` currently acts as a flat platform segment.
+3. `berm` currently acts as a flat road-edge platform segment.
+4. `bench` is reserved for future earthwork mid-slope benching terminology.
 4. Pavement layers are currently data-only and tracked as total thickness/result metadata.
 5. The panel now includes a `Summary` group that reports current component count, top width, edge types, and pavement total thickness before `Apply`.
 6. Type-aware tooltips and cell tinting are used to show whether `CrossSlopePct` or `Height` is the more important field for each component type.
