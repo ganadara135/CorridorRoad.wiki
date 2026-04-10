@@ -21,12 +21,13 @@ This page is the quick technical map for contributors.
 - `Stationing`: station list generation
 - `ProfileBundle` / `VerticalAlignment`: EG/FG data and vertical geometry
 - `Centerline3DDisplay`: sampled centerline rendering
+- `RegionPlan`: alignment-owned region authoring model with grouped `Base Regions`, `Overrides`, and `Hints`
 - `SectionSet`: station resolve + section generation + daylight
 - `CorridorLoft`: corridor solid generation from sections
 - `DesignTerrain` / `CutFillCalc`: grid sampling based terrain/analysis
 
 Object link chain (typical):
-`HorizontalAlignment -> Stationing -> ProfileBundle/VerticalAlignment -> Centerline3DDisplay -> SectionSet -> CorridorLoft -> DesignTerrain/CutFillCalc`
+`HorizontalAlignment -> Stationing -> ProfileBundle/VerticalAlignment -> Centerline3DDisplay -> RegionPlan -> SectionSet -> CorridorLoft -> DesignTerrain/CutFillCalc`
 
 ## Corridor Loft Stability Notes
 - `SectionSet` keeps section frame continuity using previous normal direction.
@@ -55,6 +56,13 @@ Practical debugging order:
 - Keep error behavior separate: warnings/errors should not show success dialogs.
 - Include simple runtime summary in dialog where possible (count/status).
 
+## Task-Panel Consistency Notes
+- `Manage Region Plan` uses `Workflow` as the primary editing surface with grouped `Base Regions`, `Overrides`, and `Hints`.
+- `Manage Region Plan > Advanced` is a flat runtime preview/export surface for existing plans.
+- Direct flat-row editing is only available while creating a new `RegionPlan`.
+- `Seed From Project` must create managed hints first; hints do not silently become confirmed design rows.
+- `Station Timeline`, `Base Regions`, `Overrides`, and `Hints` row tinting must stay readable in both FreeCAD light and dark themes.
+
 ## Test Samples
 - Point cloud: `tests/samples/pointcloud_utm_realistic_hilly.csv`
 - Alignment: `tests/samples/alignment_utm_realistic_hilly.csv`
@@ -63,6 +71,7 @@ Practical debugging order:
 1. If command behavior changes, update `README.md` and related wiki page together.
 2. If CSV schema changes, update `CSV-Format.md` and sample files together.
 3. Add `Last verified with commit` to changed wiki pages.
+4. When task-panel color or tint behavior changes, verify readability in both FreeCAD light and dark themes and update the related wiki page if user-visible contrast rules changed.
 
 ## Recommended Contribution Flow
 1. Reproduce issue using sample files.
@@ -78,4 +87,4 @@ Practical debugging order:
 4. Attach minimal CSV reproducer when possible.
 
 ---
-Last verified with commit: `<fill-after-release>`
+Last verified with commit: `314ae19`
