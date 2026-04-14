@@ -15,6 +15,8 @@ This page is the quick technical map for contributors.
 - Terrain/design/cut-fill runtime uses DEM-style regular XY grid sampling.
 - Daylight terrain source in section generation is mesh based.
 - Coordinate handling uses project-level local/world transform policy.
+- 3D centerline wire is a sampled display object; station-based design logic must not treat its visual polyline as the engineering source of truth.
+- If the 3D centerline looks zig-zag or slightly wiggly during zoom/pan, interpret that first as a sampling/rendering precision issue. The current mitigation direction is denser display sampling, not a change to the station-based design method.
 
 ## Main Objects
 - `HorizontalAlignment`: horizontal geometry + key stations
@@ -82,6 +84,18 @@ Command-id note:
 - Direct flat-row editing is only available while creating a new `RegionPlan`.
 - `Seed From Project` must create managed hints first; hints do not silently become confirmed design rows.
 - `Station Timeline`, `Base Regions`, `Overrides`, and `Hints` row tinting must stay readable in both FreeCAD light and dark themes.
+- `3D Centerline` task panel should keep display wording explicit:
+  - optional `RegionPlan` / `StructureSet` source pickers
+  - semantic split toggles for region/structure boundaries and transitions
+  - `Display Quality` before manual sampling controls
+  - completion/status text reminding users that station-based frames remain the engineering source of truth
+
+## 3D Centerline Confidence Note
+- `Centerline3DDisplay` is a viewer-facing sampled wire.
+- `SectionSet`, structure frame placement, and corridor generation should continue to evaluate the alignment/profile model at stations rather than inheriting geometric truth from the sampled wire.
+- A visibly segmented 3D centerline can still make the model look less trustworthy to users even when the station-based calculations are correct.
+- Preferred follow-up is to increase centerline display sampling density so the rendered wire better matches the underlying station-based geometry.
+- Region/structure semantic segmentation may intentionally create more visible wire splits without changing downstream station-based engineering numbers.
 
 ## Test Samples
 - Point cloud: `tests/samples/pointcloud_utm_realistic_hilly.csv`
