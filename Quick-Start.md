@@ -1,82 +1,55 @@
-<!-- SPDX-License-Identifier: LGPL-2.1-or-later -->
-<!-- SPDX-FileNotice: Part of the Corridor Road addon. -->
-
 # Quick Start
 
-This page gets you from empty document to visible corridor output quickly.
+This page describes the basic CorridorRoad v1 workflow for `1.0.0`.
 
-## Goal
-Create a minimal but realistic run using sample point cloud and alignment CSV files.
+## 1. Install
 
-## Prerequisites
-- CorridorRoad addon installed under FreeCAD `Mod` path.
-- Active FreeCAD document.
-- Coordinate setup and terrain coordinate mode understood (`Local` vs `World`).
+1. Place the `CorridorRoad` folder under your FreeCAD `Mod` directory.
+2. Restart FreeCAD.
+3. Select the `CorridorRoad` workbench.
 
-## Input Files
-- `tests/samples/pointcloud_utm_realistic_hilly.csv`
-- `tests/samples/alignment_utm_realistic_hilly.csv`
+If commands do not appear after an update, restart FreeCAD or reload the workbench.
 
-## Steps
-1. Run `New Project`.
-   - Confirm project tree is created.
-   - Expected: project container and fixed subfolders are visible.
-   - [Screenshot Needed] New project tree created.
-   - Suggested file: `wiki-quickstart-step1-new-project.png`
-2. Run `Project Setup` and confirm project defaults.
-3. If `CRS / EPSG` is filled, keep `Coordinate Workflow = World-first`.
-4. If the project stays in local engineering coordinates, use `Coordinate Workflow = Local-first`.
-   - The `CRS / EPSG` field is an editable preset-style combo, so you can pick a common EPSG code first and type manually only when needed.
-   - Check design standard and coordinate setup lock status.
-   - [Screenshot Needed] Project Setup panel.
-   - Suggested file: `wiki-quickstart-step2-project-setup.png`
-3. Import terrain with `Point Cloud DEM` command using `pointcloud_utm_realistic_hilly.csv`.
-   - Verify terrain mesh is generated and visible.
-   - [Screenshot Needed] PointCloud DEM import dialog + generated mesh.
-   - Suggested file: `wiki-quickstart-step3-pointcloud-dem.png`
-4. Open `Alignment` and import `alignment_utm_realistic_hilly.csv`.
-   - Alternatively, choose an alignment `Preset` and click `Load Preset` when you want a quick starter geometry instead of a real CSV.
-   - `Preset Placement` now defaults to `Center on terrain`, so starter geometry usually lands inside the current terrain extent automatically.
-   - If `Coord Input = World (E/N)`, preset rows are converted from local pattern coordinates using the current `Project Setup`.
-   - Verify alignment lies inside terrain extent.
-   - [Screenshot Needed] Alignment editor with imported rows.
-   - Suggested file: `wiki-quickstart-step4-alignment-import.png`
-5. Run `Generate Stations` and click `Generate Stations`.
-   - Confirm completion message appears.
-   - [Screenshot Needed] Stations completion dialog.
-   - Suggested file: `wiki-quickstart-step5-stations-complete.png`
-6. Open `Edit Profiles` and fill stations from stationing, then save/apply.
-   - Check EG values are filled for most stations.
-   - [Screenshot Needed] Profile table with EG values.
-   - Suggested file: `wiki-quickstart-step6-profiles-eg.png`
-7. Run `3D Centerline`.
-   - In the task panel, keep `Display Quality = Normal` first.
-   - Click `Generate 3D Centerline Now`.
-   - Confirm completion message appears and 3D wire is visible.
-   - [Screenshot Needed] 3D Centerline completion dialog + wire.
-   - Suggested file: `wiki-quickstart-step7-centerline-complete.png`
-8. Run `Generate Sections` and click `Generate Sections Now`.
-   - Confirm completion message appears and section set is created.
-   - [Screenshot Needed] Sections completion dialog.
-   - Suggested file: `wiki-quickstart-step8-sections-complete.png`
-9. Run `Corridor` and click `Build Corridor`.
-   - Confirm completion message appears and corridor object is visible.
-   - [Screenshot Needed] Corridor completion dialog + result.
-   - Suggested file: `wiki-quickstart-step9-corridor-complete.png`
+## 2. Recommended Workflow
 
-## Expected Result
-- Terrain mesh appears.
-- Alignment and station ticks are visible.
-- 3D centerline wire is created.
-- Section set and corridor are generated.
-- Completion dialogs appear after Stations/Centerline/Sections/Corridor commands.
+Use this order:
 
-![Final end-to-end result screen](images/wiki-workflow-07-corridor-surfaces-analysis_3.png)
+1. Project Setup
+2. TIN
+3. Alignment
+4. Stations
+5. Profile
+6. Assembly
+7. Structures
+8. Region
+9. Drainage
+10. Applied Sections
+11. Build Corridor
+12. Review
+13. Outputs
 
-## If Something Looks Wrong
-- If EG has blanks, see [Troubleshooting](Troubleshooting#eg-values-are-blank-or-partially-missing).
-- If daylight auto does not react, see [Troubleshooting](Troubleshooting#daylight-auto-does-not-apply).
-- If a complex imported structure looks right in 3D but earthwork does not match it, see [Troubleshooting](Troubleshooting#external-shape-is-visible-but-earthwork-does-not-match-it).
+Drainage currently opens an under-development message. It is placed after Region and before Applied Sections so the v1 workflow has the correct future position.
 
----
-Last verified with commit: `61ba6d5`
+## 3. Minimal Smoke Workflow
+
+1. Create or open a project.
+2. Prepare a TIN terrain source.
+3. Create or edit Alignment.
+4. Generate Stations.
+5. Edit Profile.
+6. Create or select an Assembly.
+7. Create a Region that references the Assembly.
+8. Optionally open Drainage and confirm the planned-stage message.
+9. Run Applied Sections.
+10. Run Build Corridor.
+11. Open Cross Section Viewer.
+12. Open Plan/Profile Connection Review.
+13. Open Earthwork Viewer.
+
+## 4. What To Check
+
+- No command registration errors appear.
+- Applied Sections are generated before Build Corridor.
+- Build Corridor consumes Applied Sections.
+- Review panels open without traceback errors.
+- Drainage clearly reports that it is still under development.

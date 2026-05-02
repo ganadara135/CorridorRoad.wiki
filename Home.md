@@ -1,85 +1,62 @@
-<!-- SPDX-License-Identifier: LGPL-2.1-or-later -->
-<!-- SPDX-FileNotice: Part of the Corridor Road addon. -->
+# CorridorRoad
 
-# CorridorRoad Wiki
+CorridorRoad is a FreeCAD workbench for corridor-style road design, review, and output preparation.
 
-CorridorRoad is a FreeCAD workbench for road corridor design.
-This wiki is the practical guide for daily use and development.
+CorridorRoad `1.0.0` is the first v1 workflow release. The v1 workflow is source-driven: design intent is stored in source models, evaluated results are generated from those sources, and review/output panels expose diagnostics and handoff context.
 
 ## Start Here
-- [Quick Start](Quick-Start)
-- [Workflow](Workflow)
-- [Menu Reference](Menu-Reference)
-- [Screenshot Checklist](Screenshot-Checklist)
-- [CSV Format](CSV-Format)
-- [Troubleshooting](Troubleshooting)
-- [Developer Guide](Developer-Guide)
 
-## What You Can Do
-- Build alignment/stations/profiles/sections/corridor in one pipeline.
-- Import terrain from point cloud CSV using DEM-style grid sampling.
-- Run design terrain and cut/fill analysis.
-- Use project-level local/world coordinate transforms so world-coordinate inputs can be normalized into local engineering model space.
-- Review a spline-based `3D Centerline` display while keeping station-based geometry as the engineering source of truth.
+- [Quick Start](./Quick-Start.md)
+- [Workflow](./Workflow.md)
+- [Troubleshooting](./Troubleshooting.md)
+- [Developer Guide](./Developer-Guide.md)
 
-![Workbench overview screen with main toolbar commands visible](images/wiki-home-workbench-overview.png)
+## Main V1 Stages
 
+Typical toolbar order:
 
-## Recommended First Test Data
-- `tests/samples/pointcloud_utm_realistic_hilly.csv`
-- `tests/samples/alignment_utm_realistic_hilly.csv`
-- `tests/samples/structure_utm_realistic_hilly.csv`
+`Project -> TIN -> Alignment -> Stations/Profile -> Assembly/Structures/Region -> Drainage -> Applied Sections -> Build Corridor -> Review -> Outputs`
 
-Recommended first structure-aware test order:
-1. Import the point cloud DEM sample.
-2. Import the alignment sample.
-3. Generate stations.
-4. Load the structure sample in `Edit Structures`.
-5. Generate sections and confirm `Structure Sections` appears in the alignment tree.
+Main stages:
 
-## How To Use This Wiki
-1. Start from [Quick Start](Quick-Start) for first successful run.
-2. Use [Workflow](Workflow) when doing full production sequence.
-3. Use [Menu Reference](Menu-Reference) when you need detailed meaning for task-panel options.
-4. Use [Screenshot Checklist](Screenshot-Checklist) when preparing documentation images.
-5. Use [CSV Format](CSV-Format) before importing external survey/alignment data.
-6. Open [Troubleshooting](Troubleshooting) when EG/daylight/output issues appear.
-7. Use [Developer Guide](Developer-Guide) for code-level changes.
+- Project Setup
+- TIN
+- Alignment
+- Stations
+- Profile
+- Assembly
+- Structures
+- Region
+- Drainage
+- Applied Sections
+- Build Corridor
+- Cross Section Viewer
+- Plan/Profile Connection Review
+- Earthwork Viewer
+- Structure Output
+- Outputs & Exchange
+- AI Assist
 
-## Questions And Support
-- If users or developers have questions about CorridorRoad, please ask in the project thread on the FreeCAD Forum:
-- https://forum.freecad.org/viewtopic.php?t=103783
-- Use the forum thread for usage questions, bug discussion, and development feedback.
+## Current Scope
 
-## Latest Release
-- Current stable release: `v0.2.6`
-- GitHub Release: https://github.com/ganadara135/CorridorRoad/releases/tag/v0.2.6
+Available in the v1 release direction:
 
-## Core Pipeline
-`Terrain (EG) -> Alignment -> Stations -> Structures -> Profiles/PVI -> 3D Centerline -> Sections -> Corridor -> Design Terrain -> Cut/Fill`
+- TIN-first terrain workflow
+- Alignment, Stations, and Profile workflow
+- Assembly and Region source editing
+- Structure source editing and Structure Output packages
+- Applied Sections generation
+- Build Corridor preview surfaces and diagnostics
+- Cross Section, Plan/Profile, and Earthwork review surfaces
 
-![Project tree and pipeline result objects in one view](images/wiki-home-project-tree-pipeline.png)
+In progress:
 
+- Drainage has a toolbar/menu entry and planning document.
+- The full Drainage Editor is not complete in `1.0.0`.
+- Advanced hydraulic analysis and automatic pipe sizing are future work.
 
+## Design Rule
 
-## Screenshot Insertion Guide
-1. Add image files under wiki repo path: `images/`.
-2. Use relative markdown links: `![alt](images/<file>.png)`.
-3. Keep width around 1600-2200 px for readability on wiki pages.
+Generated Applied Sections, corridor surfaces, review markers, and output packages are results or outputs.
 
-## Required Environment
-- FreeCAD `1.0.2` or newer (recommended)
-- Windows 11 (current validation environment)
-
-## Notes
-- Daylight terrain source in section workflow is mesh based.
-- Runtime terrain/cut-fill sampling follows DEM-style regular XY grid.
-- For coordinate-sensitive workflows, confirm Local/World mode before generation commands.
-- Project Setup stores world origin, local origin, and north rotation so world-coordinate workflows can be converted back into local model space.
-- `3D Centerline` is a display object; sections, structures, and corridor generation still evaluate the underlying station-based alignment/profile model.
-- The recent visible zig-zag / wiggly 3D centerline issue was addressed on the display side by replacing the old polyline-style visible wire with a spline-based visible wire.
-- Structure section overlays are shown in a separate `Structure Sections` tree folder so section display stays corridor-safe.
-- `GeometryMode=external_shape` currently improves realistic structure display/reference placement, but earthwork still follows structure `Type`-based rules.
-
----
-Last verified with commit: `61ba6d5`
+They should not be treated as the durable editing source.
