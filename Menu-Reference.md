@@ -3,7 +3,7 @@
 
 # Menu Reference
 
-This page explains the main task panels used early in the CorridorRoad workflow.
+This page explains the main task panels used early in the Parametric Road workflow.
 The goal is to clarify what each option means, when to change it, and how it affects downstream commands.
 
 ## 1. Project Setup
@@ -13,7 +13,7 @@ This panel defines project-wide scale, coordinate conversion, and design-standar
 
 Important behavior:
 1. `Project Setup` does not move or transform existing geometry automatically.
-2. It changes how CorridorRoad interprets `Local` and `World` coordinates.
+2. It changes how Parametric Road interprets `Local` and `World` coordinates.
 3. For that reason, it is best to finalize these values before importing terrain or alignment data.
 
 ### Option Reference

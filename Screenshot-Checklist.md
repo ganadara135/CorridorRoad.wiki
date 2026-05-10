@@ -1,6 +1,6 @@
 # Screenshot Checklist
 
-This page is a practical capture checklist for CorridorRoad wiki screenshots.
+This page is a practical capture checklist for Parametric Road wiki screenshots.
 Use it when preparing images for `docs/wiki/images/` and the GitHub Wiki `images/` folder.
 
 ## Goal
@@ -11,7 +11,7 @@ Capture screenshots that are consistent, readable, and directly matched to the c
    - `tests/samples/pointcloud_utm_realistic_hilly.csv`
    - `tests/samples/alignment_utm_realistic_hilly.csv`
 2. Open a clean FreeCAD document when possible.
-3. Keep the workbench set to `CorridorRoad`.
+3. Keep the workbench set to `Parametric Road`.
 4. Expand the project tree so important result objects are visible.
 5. Use a window size that shows the full task panel without clipping.
 6. Avoid overlapping modal dialogs unless the screenshot is specifically for a completion popup.
@@ -50,7 +50,7 @@ Follow this order so one project session can produce most screenshots without re
 
 ### Home
 - [ ] `images/wiki-home-workbench-overview.png`
-  - Show the CorridorRoad workbench and main toolbar/menu area.
+  - Show the Parametric Road workbench and main toolbar/menu area.
 - [ ] `images/wiki-home-project-tree-pipeline.png`
   - Show the project tree with main generated objects visible.
 
