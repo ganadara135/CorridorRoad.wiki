@@ -1,12 +1,25 @@
 # Quick Start
 
-This page describes the basic Parametric Road v1 workflow for `1.0.1`.
+This page describes the basic Parametric Road v1 workflow on FreeCAD `1.1.1`.
 
 ## 1. Install
 
 1. Place the `CorridorRoad` folder under your FreeCAD `Mod` directory.
 2. Restart FreeCAD.
 3. Select the `Parametric Road` workbench.
+
+Current local workbench path:
+
+```text
+C:\Users\ganad\AppData\Roaming\FreeCAD\v1-1\Mod\CorridorRoad
+```
+
+Current local FreeCAD executables:
+
+```text
+D:\Program Files\FreeCAD 1.1\bin\FreeCAD.exe
+D:\Program Files\FreeCAD 1.1\bin\FreeCADCmd.exe
+```
 
 If commands do not appear after an update, restart FreeCAD or reload the workbench.
 
@@ -23,18 +36,27 @@ Use this order:
 5. Profile
 6. Review Plan/Profile
 7. 3D Centerline
-8. Assembly
-9. Region
-10. Structures
-11. Drainage
-12. Applied Sections
-13. Build Corridor
-14. Review
-15. Outputs
-16. AI Assist
-17. Watertight Solids
+8. Superelevation
+9. SubAssembly Designer
+10. Assembly
+11. Region
+12. Intersection
+13. Structures
+14. Drainage
+15. Applied Sections
+16. Build Corridor
+17. Review
+18. Outputs
+19. AI Assist
+20. Watertight Solids
 
 Drainage opens a source editor with Elements, Policies, and Flow Routes. It is placed after Region and Structures so Drainage Elements can reference Region ownership and Structure connection points before downstream corridor evaluation.
+
+Superelevation is optional, but when used it should be applied before Applied Sections.
+
+SubAssembly Designer is optional when using existing presets, but it should be used before Assembly when reusable section definitions or closed shape rows are needed.
+
+For Intersections, see [Intersections](./Intersections.md). Use `Use Existing Alignments` when the road sources already exist, or `Create Starter Sources` when you want a starter junction created for you.
 
 ## 3. Minimal Smoke Workflow
 
@@ -44,24 +66,31 @@ Drainage opens a source editor with Elements, Policies, and Flow Routes. It is p
 4. Generate Stations.
 5. Edit Profile.
 6. Open Review Plan/Profile, then generate or refresh 3D Centerline.
-7. Create or select an Assembly.
-8. Create Regions from Stationing-based `Start STA` values and reference the Assembly.
-9. Optionally open Structures and apply Structure source rows.
-10. Optionally open Drainage and apply drainage source rows.
-11. Run Applied Sections.
-12. Run Build Corridor.
-13. Review Region Boundaries and Surface Transitions in Build Corridor.
-14. Open Cross Section Viewer.
-15. Open Drainage Review or show the Flow Network if Structure-backed drainage is present.
-16. Open Earthwork Viewer.
-17. Open Watertight Solids after Build Corridor when solid targets are needed.
+7. Optionally open Superelevation, load a preset, validate, show samples, and apply.
+8. Optionally open SubAssembly Designer, create reusable definitions, and apply the library.
+9. Create or select an Assembly and place Subassembly definitions.
+10. Create Regions from Stationing-based `Start STA` values and reference the Assembly.
+11. Optionally open Intersection. Use `Create Starter Sources` for a starter junction; it creates participating sources and a multi-alignment 3D Centerline.
+12. Optionally open Structures and apply Structure source rows.
+13. Optionally open Drainage and apply drainage source rows.
+14. Run Applied Sections.
+15. Run Build Corridor.
+16. Review Region Boundaries and Surface Transitions in Build Corridor.
+17. Open Cross Section Viewer.
+18. Open Drainage Review or show the Flow Network if Structure-backed drainage is present.
+19. Open Earthwork Viewer.
+20. Open Watertight Solids after Build Corridor when solid targets are needed.
 
 ## 4. What To Check
 
 - No command registration errors appear.
 - Applied Sections are generated before Build Corridor.
 - Build Corridor consumes Applied Sections.
+- Superelevation changes require rebuilding Applied Sections before Build Corridor.
+- SubAssembly Designer definitions are evaluated through Applied Sections, not directly by Build Corridor.
 - Region Boundaries show continuous source Region ranges.
+- For Intersections starter data, Region Boundaries show primary-road and side-road Region rows with Alignment context.
+- 3D Centerline shows all participating starter Alignments before Applied Sections are built.
 - Surface Transition `Spacing` and `Sample Count` match the intended transition density.
 - Review panels open without traceback errors.
 - Drainage opens the source editor and can store a `V1DrainageModel`.
