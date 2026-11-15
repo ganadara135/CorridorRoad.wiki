@@ -3,6 +3,8 @@
 
 # Menu Reference
 
+> **Not updated for 1.1.x.** This page was written for the 1.0.x releases and describes task panels that have since changed or been removed (the legacy Structure sets and corridor options among them). For the current workflow use the stage pages in the sidebar, starting with [Workflow](./Workflow.md) and [Drainage](./Drainage.md).
+
 This page explains the main task panels used early in the Parametric Road workflow.
 The goal is to clarify what each option means, when to change it, and how it affects downstream commands.
 
