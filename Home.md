@@ -2,7 +2,7 @@
 
 Parametric Road is a FreeCAD workbench for parametric road corridor design, review, and output preparation.
 
-Parametric Road `1.0.8` is the current public v1 release. It continues the v1 workflow reset under the `Parametric Road` user-facing name and improves source-driven Intersection slope-face, Tie Slope, and shared breakline review behavior.
+Parametric Road `1.1.2` is the current public v1 release. It rebuilds Drainage: the Drainage panel edits a Policy, Ditch Runs, points (inlets, outfalls, culverts) and links (a link with a diameter is a pipe), draws the flowline with them above its tabs, checks the flow, reviews it on a Review tab and shows it in the 3D view. Culverts and connection points moved from Structure to Drainage, results record what they were built from so Rebuild Downstream rebuilds only the stale ones, and Ramp and Override are removed.
 
 The current local FreeCAD runtime for development and manual QA is FreeCAD `1.1.1`.
 
@@ -19,7 +19,7 @@ The v1 workflow is source-driven: design intent is stored in source models, eval
 
 ## Release And Tutorial
 
-- Latest release: https://github.com/ganadara135/CorridorRoad/releases/tag/v1.0.8
+- Latest release: https://github.com/ganadara135/CorridorRoad/releases/tag/v1.1.2
 - Tutorial video: https://youtu.be/_xpqwnXPUU8
 - Forum discussion: https://forum.freecad.org/viewtopic.php?t=103783
 
@@ -34,7 +34,7 @@ The v1 workflow is source-driven: design intent is stored in source models, eval
 
 Typical toolbar order:
 
-`Project -> TIN -> Alignment -> Stations/Profile/3D Centerline -> Superelevation -> SubAssembly Designer -> Assembly -> Regions -> Intersection -> Structures -> Drainage -> Applied Sections -> Build Corridor -> Review -> Outputs -> AI Assist -> Watertight Solids`
+`Project -> TIN -> Alignment -> Stations/Profile/3D Centerline -> Superelevation -> SubAssembly Designer -> Assembly -> Regions -> Intersection -> Structures -> Drainage -> Applied Sections -> Build Corridor -> Review -> Outputs -> AI Assist`
 
 Main stages:
 
@@ -50,16 +50,16 @@ Main stages:
 - Assembly
 - Region
 - Structures
-- Drainage
-- Drainage Review
+- Drainage (with its Review tab)
 - Applied Sections
 - Build Corridor
+- Rebuild Downstream (Corridor menu, and a button in the Drainage and Build Parametric panels)
 - Cross Section Viewer
 - Earthwork Viewer
 - Structure Output
 - Outputs & Exchange
 - AI Assist
-- Watertight Solids
+- Watertight Solids (paused compatibility surface)
 
 ## Current Scope
 
@@ -71,13 +71,14 @@ Available in the v1 release direction:
 - Superelevation source editing, station sample review, 3D crossfall bars, and Applied Sections / Build Parametric handoff
 - SubAssembly Designer reusable point/link/shape definitions with Assembly placement and Applied Sections evaluation
 - Assembly and Region source editing
-- Intersections starter sources, multi-alignment Region review, and multi-alignment 3D Centerline preview
-- Structure source editing, connection points, native drainage-structure previews, and Structure Output packages
-- Drainage source editing, Flow Routes, Structure-backed pipe network preview, and Drainage Review
+- Intersections starter sources for T Intersection, Cross Intersection, and Roundabout, with multi-alignment Region review and multi-alignment 3D Centerline preview
+- Cross Intersection and Roundabout source-driven surface handoff review, including dedicated intersection/roundabout slope outputs and roundabout ordinary-surface clipping
+- Structure source editing and Structure Output packages
+- Drainage source editing (Policy, Ditch Runs, points and links with pipes), flow checks, and Drainage Review
 - Applied Sections generation
 - Build Corridor preview surfaces, Region Boundary review, Surface Transitions, and diagnostics
 - Cross Section, Plan/Profile, and Earthwork review surfaces
-- Watertight Solids final-stage target discovery, validation, build, and simulation package handoff
+- existing Watertight Solids compatibility behavior; active feature development is paused
 
 In progress:
 

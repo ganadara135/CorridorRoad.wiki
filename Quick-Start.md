@@ -48,15 +48,15 @@ Use this order:
 17. Review
 18. Outputs
 19. AI Assist
-20. Watertight Solids
+20. Watertight Solids (optional compatibility check; development paused)
 
-Drainage opens a source editor with Elements, Policies, and Flow Routes. It is placed after Region and Structures so Drainage Elements can reference Region ownership and Structure connection points before downstream corridor evaluation.
+Drainage opens a source editor with Policy, Ditch Runs, Points, Links and Flow tabs. Its flowline checks are a result stage after Applied Sections: use Rebuild Downstream (the button in the Drainage panel, or the Corridor menu) to make them current. It is placed after Region and Structures so Drainage can reference Region ownership before downstream corridor evaluation.
 
 Superelevation is optional, but when used it should be applied before Applied Sections.
 
 SubAssembly Designer is optional when using existing presets, but it should be used before Assembly when reusable section definitions or closed shape rows are needed.
 
-For Intersections, see [Intersections](./Intersections.md). Use `Use Existing Alignments` when the road sources already exist, or `Create Starter Sources` when you want a starter junction created for you.
+For Intersections, see [Intersections](./Intersections.md). Use `Use Existing Alignments` when the road sources already exist, or `Create From Preset` when you want a maintained T Intersection, Cross Intersection, or Roundabout starter junction created for you.
 
 ## 3. Minimal Smoke Workflow
 
@@ -70,16 +70,16 @@ For Intersections, see [Intersections](./Intersections.md). Use `Use Existing Al
 8. Optionally open SubAssembly Designer, create reusable definitions, and apply the library.
 9. Create or select an Assembly and place Subassembly definitions.
 10. Create Regions from Stationing-based `Start STA` values and reference the Assembly.
-11. Optionally open Intersection. Use `Create Starter Sources` for a starter junction; it creates participating sources and a multi-alignment 3D Centerline.
+11. Optionally open Intersection. Use `Create From Preset` for a starter junction; it creates participating sources and a multi-alignment 3D Centerline.
 12. Optionally open Structures and apply Structure source rows.
 13. Optionally open Drainage and apply drainage source rows.
 14. Run Applied Sections.
 15. Run Build Corridor.
 16. Review Region Boundaries and Surface Transitions in Build Corridor.
 17. Open Cross Section Viewer.
-18. Open Drainage Review or show the Flow Network if Structure-backed drainage is present.
+18. Open Drainage, press Rebuild Downstream, then add points, links and pipes and check the Review tab.
 19. Open Earthwork Viewer.
-20. Open Watertight Solids after Build Corridor when solid targets are needed.
+20. Optionally open Watertight Solids only to verify existing compatibility behavior after Build Corridor.
 
 ## 4. What To Check
 
@@ -94,5 +94,5 @@ For Intersections, see [Intersections](./Intersections.md). Use `Use Existing Al
 - Surface Transition `Spacing` and `Sample Count` match the intended transition density.
 - Review panels open without traceback errors.
 - Drainage opens the source editor and can store a `V1DrainageModel`.
-- Structure-backed Drainage Flow Routes can resolve to connection-point based pipe previews.
-- Watertight Solids remains gated until Build Corridor prerequisites are ready.
+- A Drainage link with a pipe diameter shows as a pipe in Drainage Review.
+- Watertight Solids remains gated and compatibility-only; do not treat it as an active development stage.
