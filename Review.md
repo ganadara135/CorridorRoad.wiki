@@ -62,7 +62,7 @@ It shows:
 - the pipes on the links, drawn as tubes in the 3D view
 - whether the Drainage result is current
 
-See [Drainage](./Drainage.md).
+See [Drainage](https://github.com/ganadara135/CorridorRoad/wiki/Drainage).
 
 ## Earthwork Viewer
 
@@ -77,3 +77,7 @@ Use Earthwork Viewer to review:
 ## Handoff Rule
 
 When a review panel identifies an issue, return to the owning source editor, update the source, and rebuild the generated result.
+
+## Cross Section in 1.1.4
+
+Use Next to review adjacent stations. Width cells below the plot reflow when the panel changes size. Hover over a cell for its component and width. Widen the view if labels are omitted for lack of space.
