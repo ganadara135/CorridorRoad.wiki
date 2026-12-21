@@ -1,39 +1,40 @@
-# Parametric Road V1 Wiki Drafts
+# Parametric Road Wiki
 
-Target release: `v1.1.2`
+Published version: `v1.1.4`.
 
-These files are draft source pages for the GitHub Wiki.
+Use the links below to follow the road design workflow.
 
 Current release links:
 
-- GitHub Release: https://github.com/ganadara135/CorridorRoad/releases/tag/v1.1.2
+- GitHub Release: https://github.com/ganadara135/CorridorRoad/releases/tag/v1.1.4
 - Tutorial video: https://youtu.be/_xpqwnXPUU8
 - FreeCAD Forum: https://forum.freecad.org/viewtopic.php?t=103783
 
 Current local FreeCAD environment:
 
-- FreeCAD version: `1.1.1`
-- Workbench path: `C:\Users\ganad\AppData\Roaming\FreeCAD\v1-1\Mod\CorridorRoad`
-- FreeCADCmd: `D:\Program Files\FreeCAD 1.1\bin\FreeCADCmd.exe`
+- FreeCAD version: `26.3.0`
+- Workbench path: `%APPDATA%\FreeCAD\v26-3\Mod\CorridorRoad`
+- FreeCADCmd: `C:\FreeCAD\26.3\bin\FreeCADCmd.exe`
 
-Recommended publish order:
+User guides
 
-1. [Home](./Home.md)
-2. [Quick Start](./Quick-Start.md)
-3. [Workflow](./Workflow.md)
-4. [TIN Terrain](./TIN-Terrain.md)
-5. [Alignment Stations Profile](./Alignment-Stations-Profile.md)
-6. [Superelevation](./Superelevation.md)
-7. [SubAssembly Designer](./SubAssembly-Designer.md)
-8. [Assembly Region](./Assembly-Region.md)
-9. [Intersections](./Intersections.md)
-10. [Applied Sections Build Corridor](./Applied-Sections-Build-Corridor.md)
-11. [Review](./Review.md)
-12. [Earthwork](./Earthwork.md)
-13. [Structures Structure Output](./Structures-Structure-Output.md)
-14. [Drainage](./Drainage.md)
-15. [Troubleshooting](./Troubleshooting.md)
-16. [Developer Guide](./Developer-Guide.md)
+1. [Home](https://github.com/ganadara135/CorridorRoad/wiki/Home)
+2. [Quick Start](https://github.com/ganadara135/CorridorRoad/wiki/Quick-Start)
+3. [Workflow](https://github.com/ganadara135/CorridorRoad/wiki/Workflow)
+4. [TIN Terrain](https://github.com/ganadara135/CorridorRoad/wiki/TIN-Terrain)
+5. [Alignment Stations Profile](https://github.com/ganadara135/CorridorRoad/wiki/Alignment-Stations-Profile)
+6. [Superelevation](https://github.com/ganadara135/CorridorRoad/wiki/Superelevation)
+7. [SubAssembly Designer](https://github.com/ganadara135/CorridorRoad/wiki/SubAssembly-Designer)
+8. [Assembly Region](https://github.com/ganadara135/CorridorRoad/wiki/Assembly-Region)
+9. [Intersections](https://github.com/ganadara135/CorridorRoad/wiki/Intersections)
+10. [Applied Sections Build Corridor](https://github.com/ganadara135/CorridorRoad/wiki/Applied-Sections-Build-Corridor)
+11. [Review](https://github.com/ganadara135/CorridorRoad/wiki/Review)
+12. [Earthwork](https://github.com/ganadara135/CorridorRoad/wiki/Earthwork)
+13. [Structures Structure Output](https://github.com/ganadara135/CorridorRoad/wiki/Structures-Structure-Output)
+14. [Drainage](https://github.com/ganadara135/CorridorRoad/wiki/Drainage)
+15. [Troubleshooting](https://github.com/ganadara135/CorridorRoad/wiki/Troubleshooting)
+16. [Developer Guide](https://github.com/ganadara135/CorridorRoad/wiki/Developer-Guide)
+17. [Menu Reference](https://github.com/ganadara135/CorridorRoad/wiki/Menu-Reference)
 
 Release rule:
 
@@ -43,5 +44,5 @@ Release rule:
 - Intersections can create maintained Preset Sources for T Intersection, Cross Intersection, and Roundabout workflows.
 - Drainage is an active source stage with a Policy, Ditch Runs, points (inlets, outfalls, culverts) and links (pipes included); its checks are a result stage after Applied Sections, reviewed on the Drainage panel's Review tab.
 - Advanced hydraulic analysis and automatic pipe sizing remain future work.
-- Watertight Solids is the final output stage after AI Assist and is gated on Build Corridor prerequisites.
+- Watertight Solids remains available for compatibility. Development is paused.
 - Generated geometry, preview meshes, markers, and reports are outputs, not source truth.
