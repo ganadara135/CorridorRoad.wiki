@@ -1,6 +1,6 @@
 # Quick Start
 
-This page describes the basic Parametric Road v1 workflow on FreeCAD `1.1.1`.
+This page describes the basic Parametric Road v1 workflow on FreeCAD `26.3.0`.
 
 ## 1. Install
 
@@ -11,14 +11,14 @@ This page describes the basic Parametric Road v1 workflow on FreeCAD `1.1.1`.
 Current local workbench path:
 
 ```text
-C:\Users\ganad\AppData\Roaming\FreeCAD\v1-1\Mod\CorridorRoad
+%APPDATA%\FreeCAD\v26-3\Mod\CorridorRoad
 ```
 
 Current local FreeCAD executables:
 
 ```text
-D:\Program Files\FreeCAD 1.1\bin\FreeCAD.exe
-D:\Program Files\FreeCAD 1.1\bin\FreeCADCmd.exe
+C:\FreeCAD\26.3\bin\FreeCAD.exe
+C:\FreeCAD\26.3\bin\FreeCADCmd.exe
 ```
 
 If commands do not appear after an update, restart FreeCAD or reload the workbench.
@@ -56,7 +56,7 @@ Superelevation is optional, but when used it should be applied before Applied Se
 
 SubAssembly Designer is optional when using existing presets, but it should be used before Assembly when reusable section definitions or closed shape rows are needed.
 
-For Intersections, see [Intersections](./Intersections.md). Use `Use Existing Alignments` when the road sources already exist, or `Create From Preset` when you want a maintained T Intersection, Cross Intersection, or Roundabout starter junction created for you.
+For Intersections, see [Intersections](https://github.com/ganadara135/CorridorRoad/wiki/Intersections). Use `Use Existing Alignments` when the road sources already exist, or `Create From Preset` when you want a maintained T Intersection, Cross Intersection, or Roundabout starter junction created for you.
 
 ## 3. Minimal Smoke Workflow
 
