@@ -2,33 +2,33 @@
 
 Parametric Road is a FreeCAD workbench for parametric road corridor design, review, and output preparation.
 
-Parametric Road `1.1.2` is the current public v1 release. It rebuilds Drainage: the Drainage panel edits a Policy, Ditch Runs, points (inlets, outfalls, culverts) and links (a link with a diameter is a pipe), draws the flowline with them above its tabs, checks the flow, reviews it on a Review tab and shows it in the 3D view. Culverts and connection points moved from Structure to Drainage, results record what they were built from so Rebuild Downstream rebuilds only the stale ones, and Ramp and Override are removed.
+Parametric Road `1.1.4` improves cross-section labels, restores sidewalks and trapezoidal ditches in Full Set Road, and reconnects clipped slopes on tight bends when terrain and geometry permit. Build Sections now reports invalid stations and the allowed alignment range.
 
-The current local FreeCAD runtime for development and manual QA is FreeCAD `1.1.1`.
+The current local FreeCAD runtime for development and manual QA is FreeCAD `26.3.0`.
 
 The v1 workflow is source-driven: design intent is stored in source models, evaluated results are generated from those sources, and review/output panels expose diagnostics and handoff context.
 
 ## Start Here
 
-- [Quick Start](./Quick-Start.md)
-- [Workflow](./Workflow.md)
-- [SubAssembly Designer](./SubAssembly-Designer.md)
-- [Intersections](./Intersections.md)
-- [Troubleshooting](./Troubleshooting.md)
-- [Developer Guide](./Developer-Guide.md)
+- [Quick Start](https://github.com/ganadara135/CorridorRoad/wiki/Quick-Start)
+- [Workflow](https://github.com/ganadara135/CorridorRoad/wiki/Workflow)
+- [SubAssembly Designer](https://github.com/ganadara135/CorridorRoad/wiki/SubAssembly-Designer)
+- [Intersections](https://github.com/ganadara135/CorridorRoad/wiki/Intersections)
+- [Troubleshooting](https://github.com/ganadara135/CorridorRoad/wiki/Troubleshooting)
+- [Developer Guide](https://github.com/ganadara135/CorridorRoad/wiki/Developer-Guide)
 
 ## Release And Tutorial
 
-- Latest release: https://github.com/ganadara135/CorridorRoad/releases/tag/v1.1.2
+- Latest release: https://github.com/ganadara135/CorridorRoad/releases/tag/v1.1.4
 - Tutorial video: https://youtu.be/_xpqwnXPUU8
 - Forum discussion: https://forum.freecad.org/viewtopic.php?t=103783
 
 ## Local FreeCAD Environment
 
-- FreeCAD version: `1.1.1`
-- Workbench path: `C:\Users\ganad\AppData\Roaming\FreeCAD\v1-1\Mod\CorridorRoad`
-- FreeCAD executable: `D:\Program Files\FreeCAD 1.1\bin\FreeCAD.exe`
-- FreeCADCmd executable: `D:\Program Files\FreeCAD 1.1\bin\FreeCADCmd.exe`
+- FreeCAD version: `26.3.0`
+- Workbench path: `%APPDATA%\FreeCAD\v26-3\Mod\CorridorRoad`
+- FreeCAD executable: `C:\FreeCAD\26.3\bin\FreeCAD.exe`
+- FreeCADCmd executable: `C:\FreeCAD\26.3\bin\FreeCADCmd.exe`
 
 ## Main V1 Stages
 
